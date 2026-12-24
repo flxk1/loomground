@@ -2,6 +2,13 @@
   "family": "Loomground",
   "source": "CATALOGUE.md",
   "url_base": "https://github.com/flxk1/",
+  "public": [
+    "loomground",
+    "loomground-governance",
+    "loomground-deontic",
+    "loomground-ref",
+    "loomground-solver"
+  ],
   "pipeline": [
     {
       "step": 1,

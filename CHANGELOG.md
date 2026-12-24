@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- `CATALOGUE.md` and `CATALOGUE.json` name the public repositories; the others are
+  private at present. `tools/check_catalogue.py` keeps both lists equal.
 - `loomground-pitch.pdf`: the project pitch, seven cards, CC BY 4.0.
 
 ## 0.11.4 (2026-10-20)

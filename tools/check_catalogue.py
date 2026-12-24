@@ -4,7 +4,7 @@
 """CATALOGUE.md (the tree) and CATALOGUE.json (the same tree as data) agree.
 
 Always: same repositories both ways, family = the tree branch, role = the tree
-one-liner, record shape, pipeline references. With --siblings DIR..., each
+one-liner, record shape, pipeline references, the list of public repositories. With --siblings DIR..., each
 record's description is compared to the README one-liner of DIR/<repo> (its main branch when a checkout).
 """
 from __future__ import annotations
@@ -18,6 +18,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIELDS = {"repo", "family", "role", "description", "pipeline_position", "depends_on", "tools", "skills", "install", "url"}
 NAME = re.compile(r"[A-Za-z0-9][\w.-]*")
+PUBLIC = re.compile(r"^Public, open to read and install: (.*?)\. ", re.M)
 NODE = re.compile(r"^((?:[│ ]   )*)[├└]── (.*)$")
 
 
@@ -54,7 +55,8 @@ def oneliner(text: str) -> str | None:
 def main(argv: list[str]) -> int:
     siblings = argv[argv.index("--siblings") + 1:] if "--siblings" in argv else []
     with open(os.path.join(ROOT, "CATALOGUE.md"), encoding="utf-8") as fh:
-        md = tree(fh.read())
+        text_md = fh.read()
+    md = tree(text_md)
     with open(os.path.join(ROOT, "CATALOGUE.json"), encoding="utf-8") as fh:
         doc = json.load(fh)
     errors: list[str] = []
@@ -80,6 +82,12 @@ def main(argv: list[str]) -> int:
         pos = rec.get("pipeline_position")
         if pos is not None and not isinstance(pos, int):
             errors.append(f"{name}: pipeline_position {pos!r} is not int|null")
+    line = PUBLIC.search(text_md)
+    public = re.findall(r"`([^`]+)`", line.group(1)) if line else []
+    if not public or public != doc.get("public"):
+        errors.append(f"public: {doc.get('public')} != the list in CATALOGUE.md {public}")
+    for r in sorted(set(public) - records.keys()):
+        errors.append(f"public: {r!r} has no record")
     tools = {t for r in records.values() for t in r.get("tools", [])}
     for key in ("pipeline", "patch_from_documents"):
         for step in doc.get(key, []):

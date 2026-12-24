@@ -4,6 +4,8 @@
 
 Which line: `examples/end-to-end/` runs the whole path; `loomground-versum` grounds documents, `loomground-solver` reasons over them.
 
+Public, open to read and install: `loomground`, `loomground-governance`, `loomground-deontic`, `loomground-ref`, `loomground-solver`. Every other repository listed here is private at present.
+
 ```
 Loomground
 ├── Standard
