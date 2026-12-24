@@ -57,9 +57,11 @@ Verdicts: `auto < human < refused < reserved < prohibited`. Full card: `docs/lan
 
 Front door and normative base; tree: `CATALOGUE.md`, data: `CATALOGUE.json`, releases: `RELEASES.json`. Each repository stands alone; install only the line you need. Three doors:
 
-- Ground documents: `loomground-versum`.
+- Ground documents: `loomground-versum` (private at present).
 - Write a policy: `spec/SPEC.md`, validated by `loomground-governance`.
 - Reason over facts and rules: `loomground-solver`.
+
+`CATALOGUE.md` names the public repositories; the others are private at present.
 
 Consumes nothing; software conforms by reproducing `conformance/`. Pipeline: `source → loomground-ingest → loomground-versum → loomground-solver → applied or diagnostic planes`; every stage grounds in this language.
 
